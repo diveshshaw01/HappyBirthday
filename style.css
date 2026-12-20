@@ -3512,7 +3512,7 @@ html, body {
 
 .mascot-crown-float {
   position: absolute;
-  top: -24px;
+  top: -52px;
   left: 50%;
   transform: translateX(-50%);
   font-size: clamp(2.4rem, 3.2vw, 3rem);
