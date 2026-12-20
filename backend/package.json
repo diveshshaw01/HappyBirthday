@@ -1,0 +1,12 @@
+{
+  "name": "sweet-bday-photo-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Photo URL API for Sweet-Bday using Supabase Storage",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
