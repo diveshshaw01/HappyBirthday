@@ -82,6 +82,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Try autoplay on load. If the browser blocks sound before user interaction,
+  // start it on the first tap, click, or key press (browser policy requirement).
+  const tryAutoplay = () => {
+    audio.play().catch(() => {
+      const startAfterGesture = () => {
+        audio.play().catch((err) => {
+          console.warn('Could not start birthday music:', err);
+        });
+      };
+      document.addEventListener('pointerdown', startAfterGesture, { once: true, capture: true });
+      document.addEventListener('keydown', startAfterGesture, { once: true, capture: true });
+      audio.addEventListener('play', () => {
+        document.removeEventListener('pointerdown', startAfterGesture, true);
+        document.removeEventListener('keydown', startAfterGesture, true);
+      }, { once: true });
+    });
+  };
+
   // Play / Pause Toggle
   const togglePlay = () => {
     if (audio.paused) {
@@ -157,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize UI state
   syncAudioUI(!audio.paused);
   updateProgress();
+  tryAutoplay();
 
   /* ==========================================
      Page Navigation Logic (Page 1 <-> Page 2 <-> Page 3 <-> Page 4 <-> Page 5)
